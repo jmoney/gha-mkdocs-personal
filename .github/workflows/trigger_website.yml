@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install Requirements
-        run: pip install -r requirements.txt
+        run: pip install ghapi==1.0.4 fastcore==1.5.29
       - name: Find Repos to trigger
         id: repos
         run: echo "github_site_mkdocs=$(python find_repos.py)" >> $GITHUB_OUTPUT
