@@ -172,3 +172,25 @@ html { font-size: 112.5%; }
 .md-content__inner:has(.hero) { padding-top: 0.4rem; margin-bottom: 0.8rem; }
 .md-typeset .hero ~ h2 { font-size: 0.95rem; margin-top: 1.3em; margin-bottom: 0.5em; }
 .md-typeset .hero ~ p, .md-typeset .hero ~ ul { margin-top: 0.4em; margin-bottom: 0.4em; }
+
+/* ---------- Project cards: compact, 3-up on desktop ---------- */
+.md-typeset .grid.cards {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr));
+  grid-gap: 0.6rem;
+}
+.md-typeset .grid.cards > ul > li { padding: 0.75rem 0.9rem; }
+.md-typeset .grid.cards > ul > li > p { margin: 0; }
+.md-typeset .grid.cards > ul > li > p:first-child a {
+  font-family: var(--md-code-font-family);
+  font-size: 0.72rem;
+}
+.md-typeset .grid.cards > ul > li > p + p {
+  margin-top: 0.35rem;
+  font-size: 0.7rem;
+  line-height: 1.5;
+  color: var(--md-default-fg-color--light);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
