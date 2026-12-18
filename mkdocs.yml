@@ -1,40 +1,72 @@
-site_name: Jonathan Monette | Personal Site
-site_author: jmoney
-site_description: ""
-site_keyword: "jmoney, jonathan monette, engineer"
+site_name: Jonathan Monette
+site_author: Jonathan Monette
+site_description: "Software engineer focused on platform engineering in hyperscalers."
 docs_dir: docs
 
 plugins:
   - search
-  - macros
   - include-markdown
+  - macros
 
 theme:
   name: material
   custom_dir: overrides
+  font:
+    text: Inter
+    code: JetBrains Mono
   palette:
-    scheme: slate
-    primary: black
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
   favicon: img/favicon.ico
+  icon:
+    logo: material/console-line
+    repo: fontawesome/brands/github
   features:
     - navigation.instant
     - navigation.tracking
     - navigation.tabs
     - navigation.tabs.sticky
-    - navigation.sections
     - navigation.top
     - toc.follow
-  icon:
-    repo: fontawesome/brands/github
+    - content.code.copy
+
+extra_css:
+  - assets/stylesheets/site.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+
 hooks:
   - hooks/config/inject_git_repo.py
+  - hooks/config/single_page_layout.py
 
 extra:
+  generator: false
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/jmoney/
-      name: Jmoney on Github
+      name: GitHub
 
     - icon: fontawesome/brands/linkedin
       link: https://www.linkedin.com/in/jmoney9001/
-      name: Jmoney on LinkedIn
+      name: LinkedIn

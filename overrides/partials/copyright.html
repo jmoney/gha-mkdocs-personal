@@ -1,0 +1,11 @@
+{% set repo = config.repo_name.split("/")[1] if config.repo_name else "" %}
+{% set license_url = "https://jmoney.monette.io/license/" if repo.endswith(".github.com") else "https://jmoney.monette.io/" ~ repo ~ "/license/" %}
+<div class="md-copyright">
+  <div class="md-copyright__highlight">
+    &copy; Jonathan Monette
+    {% if repo %}
+      &nbsp;&middot;&nbsp; <a href="{{ license_url }}">License</a>
+      &nbsp;&middot;&nbsp; <a href="{{ config.repo_url }}">Source</a>
+    {% endif %}
+  </div>
+</div>

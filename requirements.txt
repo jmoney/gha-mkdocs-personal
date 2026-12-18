@@ -1,6 +1,7 @@
-ghapi==1.0.4
-mkdocs==1.5.2
-mkdocs-material==9.2.0b3
-mkdocs-macros-plugin==1.0.2
-mkdocs-include-markdown-plugin==5.1.0
-requests==2.31.0
+ghapi==1.1.1
+fastcore==1.14.5
+mkdocs==1.6.1
+mkdocs-material==9.8.3
+mkdocs-macros-plugin==1.5.0
+mkdocs-include-markdown-plugin==7.3.2
+requests==2.34.2
