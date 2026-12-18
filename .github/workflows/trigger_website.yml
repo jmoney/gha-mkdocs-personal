@@ -14,7 +14,10 @@ jobs:
     outputs:
       github_site_mkdocs: ${{ steps.repos.outputs.github_site_mkdocs }}
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
       - name: Install Requirements
         run: pip install -r requirements.txt
       - name: Find Repos to trigger
@@ -31,7 +34,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Repository Dispatch
-        uses: peter-evans/repository-dispatch@v2
+        uses: peter-evans/repository-dispatch@v4
         with:
           token: ${{ secrets.GH_PAT }}
           repository: ${{ matrix.repo }}
